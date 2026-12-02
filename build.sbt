@@ -64,7 +64,11 @@ lazy val root = (project in file("."))
       ),
       // Transient dependency of Play. No newer version of Play 3.0.9 with this vulnerability fixed.
       "ch.qos.logback" % "logback-classic" % "1.6.3",
-      "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.22.4"
+      "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.22.4",
+
+      // CVE-2026-102554
+      // Guava is brought in by play, and play has not released a new version at time of writing.
+      "com.google.guava" % "guava" % "33.7.2-jre"
     ),
     scalacOptions ++= List(
       "-encoding",
